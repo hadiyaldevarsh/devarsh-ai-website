@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devarsh's AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            font-weight: 300;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .feature-title {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #4a5568;
+        }
+        
+        .feature-description {
+            color: #718096;
+            line-height: 1.6;
+        }
+        
+        .ai-chat {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .chat-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .chat-input-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        
+        .chat-input:focus {
+            border-color: #667eea;
+        }
+        
+        .send-btn {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s ease;
+        }
+        
+        .send-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .chat-messages {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f7fafc;
+            border-radius: 15px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 18px;
+            border-radius: 18px;
+            max-width: 80%;
+        }
+        
+        .user-message {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-left: auto;
+        }
+        
+        .ai-message {
+            background: white;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .tools-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .tool-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .tool-btn {
+            background: linear-gradient(45deg, #a8edea 0%, #fed6e3 100%);
+            color: #4a5568;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            width: 100%;
+            margin-top: 10px;
+            transition: all 0.2s ease;
+        }
+        
+        .tool-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #718096;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .chat-input-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Devarsh's AI</h1>
+            <p class="subtitle">Your Personal AI Assistant - Free & Powerful</p>
+        </header>
+        
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3 class="feature-title">Smart Chat</h3>
+                <p class="feature-description">Have natural conversations with our advanced AI. Ask questions, get explanations, and explore topics in depth.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3 class="feature-title">Content Creation</h3>
+                <p class="feature-description">Generate essays, stories, emails, and more. Perfect for students and professionals alike.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3 class="feature-title">Research Helper</h3>
+                <p class="feature-description">Get help with research, fact-checking, and finding information on any topic quickly.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3 class="feature-title">Code Assistant</h3>
+                <p class="feature-description">Get help with programming, debugging, and learning new coding concepts.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3 class="feature-title">Creative Tools</h3>
+                <p class="feature-description">Generate ideas, create content, and boost your creativity with AI assistance.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3 class="feature-title">Multi-Language</h3>
+                <p class="feature-description">Communicate in multiple languages including English, Hindi, and Gujarati.</p>
+            </div>
+        </div>
+        
+        <div class="ai-chat">
+            <div class="chat-header">
+                <h2>💬 Start Chatting with AI</h2>
+                <p>Ask me anything - I'm here to help!</p>
+            </div>
+            
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Type your message here..." />
+                <button class="send-btn" onclick="sendMessage()">Send 🚀</button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai-message">
+                    Hello! I'm Devarsh's AI assistant. I can help you with questions, writing, coding, research, and much more. What would you like to know today?
+                </div>
+            </div>
+        </div>
+        
+        <div class="tools-section">
+            <div class="tool-card">
+                <h4>📚 Essay Writer</h4>
+                <p>Generate well-structured essays on any topic</p>
+                <button class="tool-btn" onclick="useTool('essay')">Use Tool</button>
+            </div>
+            
+            <div class="tool-card">
+                <h4>🔬 Research Assistant</h4>
+                <p>Get help with research and fact-finding</p>
+                <button class="tool-btn" onclick="useTool('research')">Use Tool</button>
+            </div>
+            
+            <div class="tool-card">
+                <h4>💻 Code Helper</h4>
+                <p>Programming assistance and debugging</p>
+                <button class="tool-btn" onclick="useTool('code')">Use Tool</button>
+            </div>
+            
+            <div class="tool-card">
+                <h4>🌍 Translator</h4>
+                <p>Translate between languages</p>
+                <button class="tool-btn" onclick="useTool('translate')">Use Tool</button>
+            </div>
+            
+            <div class="tool-card">
+                <h4>📊 Data Analyzer</h4>
+                <p>Analyze and visualize data</p>
+                <button class="tool-btn" onclick="useTool('data')">Use Tool</button>
+            </div>
+            
+            <div class="tool-card">
+                <h4>✨ Creative Writer</h4>
+                <p>Generate creative content and stories</p>
+                <button class="tool-btn" onclick="useTool('creative')">Use Tool</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>🚀 Devarsh's AI - Made with ❤️ for everyone | Free AI Tools | Version 1.0</p>
+            <p>© 2025 Devarsh's AI. Built for general use and learning.</p>
+        </footer>
+    </div>
+    
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messages = document.getElementById('chatMessages');
+            const userMessage = input.value.trim();
+            
+            if (!userMessage) return;
+            
+            // Add user message
+            const userDiv = document.createElement('div');
+            userDiv.className = 'message user-message';
+            userDiv.textContent = userMessage;
+            messages.appendChild(userDiv);
+            
+            // Clear input
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const aiDiv = document.createElement('div');
+                aiDiv.className = 'message ai-message';
+                
+                // Simple response logic
+                let response = "Thank you for your message! ";
+                if (userMessage.toLowerCase().includes('hello') || userMessage.toLowerCase().includes('hi')) {
+                    response = "Hello! How can I help you today? 😊";
+                } else if (userMessage.toLowerCase().includes('essay')) {
+                    response = "I'd be happy to help you write an essay! What topic would you like to write about?";
+                } else if (userMessage.toLowerCase().includes('code') || userMessage.toLowerCase().includes('program')) {
+                    response = "I can help you with coding! What programming language or concept would you like assistance with?";
+                } else if (userMessage.toLowerCase().includes('research')) {
+                    response = "I can help you with research! What topic are you investigating?";
+                } else {
+                    response = "I understand you're asking about: " + userMessage + ". I'm here to help! Could you provide more details about what specifically you'd like assistance with?";
+                }
+                
+                aiDiv.textContent = response;
+                messages.appendChild(aiDiv);
+                messages.scrollTop = messages.scrollHeight;
+            }, 1000);
+            
+            messages.scrollTop = messages.scrollHeight;
+        }
+        
+        function useTool(toolType) {
+            const messages = document.getElementById('chatMessages');
+            
+            let toolMessage = "";
+            switch(toolType) {
+                case 'essay':
+                    toolMessage = "📚 Essay Writer activated! Please tell me the topic and any specific requirements for your essay.";
+                    break;
+                case 'research':
+                    toolMessage = "🔬 Research Assistant ready! What topic would you like me to research for you?";
+                    break;
+                case 'code':
+                    toolMessage = "💻 Code Helper activated! Share your code or describe what you'd like to build.";
+                    break;
+                case 'translate':
+                    toolMessage = "🌍 Translator ready! Tell me what you'd like to translate and to which language.";
+                    break;
+                case 'data':
+                    toolMessage = "📊 Data Analyzer activated! Share your data or describe what analysis you need.";
+                    break;
+                case 'creative':
+                    toolMessage = "✨ Creative Writer ready! What kind of creative content would you like me to help with?";
+                    break;
+                default:
+                    toolMessage = "Tool activated! How can I help you?";
+            }
+            
+            const aiDiv = document.createElement('div');
+            aiDiv.className = 'message ai-message';
+            aiDiv.textContent = toolMessage;
+            messages.appendChild(aiDiv);
+            messages.scrollTop = messages.scrollHeight;
+        }
+        
+        // Enter key to send message
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
